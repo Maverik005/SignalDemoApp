@@ -1,0 +1,21 @@
+<div class="counter-container">
+    <h2>Counter with Signals</h2>
+    
+    <!-- Display signal value using () to read it -->
+    <p class="count-display">Count: {{ counter() }}</p>
+    <p class="doubled-display">Doubled: {{ doubledCount() }}</p>
+    <p class="status-display">Status: {{ status() }}</p>
+    
+    <div class="button-group">
+    <button (click)="increment()">Increment</button>
+    <button (click)="decrement()">Decrement</button>
+    <button (click)="reset()">Reset</button>
+    </div>
+
+    <div class="history">
+    <h3>Change History</h3>
+    <ul>
+        <li *ngFor="let entry of history()">{{ entry }}</li>
+    </ul>
+    </div>
+</div>

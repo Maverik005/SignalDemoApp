@@ -1,0 +1,33 @@
+<div class="todo-container">
+    <h2>Todo List with Signals</h2>
+    
+    <div class="input-group">
+    <input 
+        #todoInput 
+        type="text" 
+        placeholder="Enter a todo..."
+        (keyup.enter)="addTodo(todoInput.value); todoInput.value = ''"
+    />
+    <button (click)="addTodo(todoInput.value); todoInput.value = ''">
+        Add Todo
+    </button>
+    </div>
+    
+    <div class="stats">
+        <p>Total: {{ totalTodos() }}</p>
+        <p>Completed: {{ completedTodos() }}</p>
+        <p>Remaining: {{ remainingTodos() }}</p>
+    </div>
+    
+    <ul class="todo-list">
+    <li *ngFor="let todo of todos()" [class.completed]="todo.completed">
+        <input 
+        type="checkbox" 
+        [checked]="todo.completed"
+        (change)="toggleTodo(todo.id)"
+        />
+        <span>{{ todo.text }}</span>
+        <button (click)="removeTodo(todo.id)">Delete</button>
+    </li>
+    </ul>
+</div>
